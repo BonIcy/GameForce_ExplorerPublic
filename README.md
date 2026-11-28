@@ -56,9 +56,7 @@ La conexión a RAWG es opcional:
 4. Si la clave es válida, la aplicación carga los géneros disponibles y reemplaza la selección de muestra por resultados de RAWG.
 5. Para volver al catálogo local, abre el formulario de conexión y selecciona **Desconectar clave**.
 
-Para probar la interfaz sin una clave real, deja que cargue la selección local. Si solo necesitas probar el formulario, el valor `TU_CLAVE_API_DE_RAWG` sirve como ejemplo de texto, pero no es una clave válida.
-
-**No publiques claves API reales en el README, en el código fuente ni en repositorios compartidos.** La clave introducida se guarda en `sessionStorage` durante la sesión de la pestaña y se envía a RAWG desde el navegador como parte de la solicitud. Esto es práctico para una demostración local, pero no protege una clave como lo haría un backend. Para un servicio público, la comunicación con la API debería pasar por un servidor que mantenga la clave fuera del navegador.
+ La clave introducida se guarda en `sessionStorage` durante la sesión de la pestaña y se envía a RAWG desde el navegador como parte de la solicitud. Esto es práctico para una demostración local, pero no protege una clave como lo haría un backend. Para un servicio público, la comunicación con la API debería pasar por un servidor que mantenga la clave fuera del navegador.
 
 ## Qué se puede explorar
 
