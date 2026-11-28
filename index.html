@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Explora videojuegos, descubre nuevos favoritos y crea tu propia lista de juegos guardados.">
+  <title>GameForce Explorer | Descubre tu próximo juego</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="GameForce Explorer, inicio">
+      <span class="brand-mark" aria-hidden="true">GF</span>
+      <span class="brand-copy"><strong>GAMEFORCE</strong><small>EXPLORER</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a class="nav-link is-active" href="#explorar">Explorar</a>
+      <button class="nav-link" id="saved-nav" type="button">Guardados <span id="saved-count">0</span></button>
+    </nav>
+    <button class="api-button" id="open-api-dialog" type="button"><span class="status-dot" id="api-status-dot"></span><span id="api-button-label">Conectar RAWG</span></button>
+  </header>
+
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image" role="img" aria-label="Arte de Valorant"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> TU PRÓXIMA AVENTURA EMPIEZA AQUÍ</p>
+        <h1 id="hero-title">ENCUENTRA<br>EL JUEGO <span>QUE SIGUE.</span></h1>
+        <p class="hero-description">Explora mundos, géneros y nuevas obsesiones. Tu próxima partida está a un clic.</p>
+        <a class="primary-button" href="#explorar">Explorar catálogo <span aria-hidden="true">&#8595;</span></a>
+      </div>
+      <div class="hero-index"><span>01</span><i></i><span>DESCUBRIMIENTO</span></div>
+      <div class="hero-corner" aria-hidden="true">GF / 2026</div>
+    </section>
+
+    <section class="catalog-section" id="explorar" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> SAL DE LA RUTINA</p>
+          <h2 id="catalog-title">DESCUBRE <span>JUEGOS</span></h2>
+        </div>
+        <p class="catalog-note">Una buena partida empieza<br>con una buena recomendación.</p>
+      </div>
+
+      <form class="filters" id="filters-form">
+        <label class="search-field" for="search-input">
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="search-input" name="search" type="search" placeholder="Busca un juego..." autocomplete="off">
+          <kbd>ENTER</kbd>
+        </label>
+        <label class="select-field" for="genre-select">
+          <span>GÉNERO</span>
+          <select id="genre-select" name="genre"><option value="">Todos</option></select>
+        </label>
+        <label class="select-field" for="sort-select">
+          <span>ORDENAR POR</span>
+          <select id="sort-select" name="sort">
+            <option value="-rating">Mejor valorados</option>
+            <option value="-released">Más recientes</option>
+            <option value="name">Nombre A-Z</option>
+          </select>
+        </label>
+        <button class="filter-submit" type="submit">Buscar <span aria-hidden="true">&#8594;</span></button>
+      </form>
+
+      <div class="results-bar">
+        <p id="results-label" aria-live="polite">Selección GameForce <span class="results-count" id="results-count">0 juegos</span></p>
+        <button class="clear-filters" id="clear-filters" type="button">Limpiar filtros</button>
+      </div>
+
+      <div class="notice" id="api-notice" role="status">
+        <span class="notice-mark" aria-hidden="true">i</span>
+        <p>Viendo una selección de muestra. Conecta RAWG para explorar su catálogo en vivo.</p>
+        <button id="notice-connect" type="button">Conectar API <span aria-hidden="true">&#8594;</span></button>
+      </div>
+
+      <div class="game-grid" id="game-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <span class="empty-mark" aria-hidden="true">?</span>
+        <h3>No encontramos ese juego</h3>
+        <p>Prueba con otro nombre o cambia los filtros.</p>
+      </div>
+      <div class="error-state" id="error-state" hidden role="alert">
+        <p id="error-message">No pudimos cargar los juegos.</p>
+        <button id="retry-button" type="button">Intentar de nuevo</button>
+      </div>
+      <div class="catalog-footer">
+        <p id="page-label">Una selección para empezar</p>
+        <button class="load-more" id="load-more" type="button" hidden>Cargar más <span aria-hidden="true">&#8595;</span></button>
+      </div>
+    </section>
+
+    <section class="closing-band" aria-label="Acerca del catálogo">
+      <div class="closing-rule"></div>
+      <p>HECHO PARA QUIENES SIEMPRE DICEN <span>"UNA PARTIDA MÁS"</span></p>
+      <a href="#inicio" aria-label="Volver arriba">&#8593;</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-small" href="#inicio">
+      <span class="brand-mark" aria-hidden="true">GF</span>
+      <span class="brand-copy"><strong>GAMEFORCE</strong><small>EXPLORER</small></span>
+    </a>
+    <p>Datos de videojuegos proporcionados por RAWG.</p>
+    <span>CATÁLOGO / 2026</span>
+  </footer>
+
+  <dialog class="site-dialog" id="api-dialog" aria-labelledby="api-dialog-title">
+    <form class="dialog-form" id="api-form">
+      <button class="dialog-close" type="button" data-close-dialog="api-dialog" aria-label="Cerrar">&times;</button>
+      <p class="eyebrow"><span class="eyebrow-line"></span> CATÁLOGO EN VIVO</p>
+      <h2 id="api-dialog-title">CONECTA <span>RAWG</span></h2>
+      <p class="dialog-copy">Pega tu clave API para cargar juegos y géneros en tiempo real. La clave se guarda solo en esta pestaña.</p>
+      <label class="key-label" for="api-key-input">CLAVE API</label>
+      <input id="api-key-input" type="password" placeholder="Tu clave de RAWG" autocomplete="off" required>
+      <p class="dialog-error" id="api-dialog-error" role="alert" hidden></p>
+      <button class="primary-button dialog-submit" type="submit"><span id="connect-button-text">Validar y conectar</span><span aria-hidden="true">&#8594;</span></button>
+      <p class="key-help">¿Aún no tienes clave? <a href="https://rawg.io/apidocs" target="_blank" rel="noopener noreferrer">Consulta la documentación de RAWG</a>.</p>
+      <button class="disconnect-button" id="disconnect-api" type="button" hidden>Desconectar clave</button>
+    </form>
+  </dialog>
+
+  <dialog class="site-dialog detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+    <button class="dialog-close" type="button" data-close-dialog="detail-dialog" aria-label="Cerrar">&times;</button>
+    <div id="detail-content"></div>
+  </dialog>
+</body>
+</html>
