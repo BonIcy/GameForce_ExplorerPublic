@@ -33,7 +33,7 @@ No se necesita instalar dependencias para usar la versión actual.
 
 ## Cómo iniciar el proyecto
 
-1. Descarga o clona el proyecto y abre la carpeta `GameForce_Explorer-main` en Visual Studio Code.
+1. Descarga o clona el proyecto y abre la carpeta `GameForce_Explorer` en Visual Studio Code.
 2. Inicia un servidor web local. Por ejemplo, si tienes Python instalado:
 
    ```bash
@@ -105,7 +105,6 @@ La URL base utilizada por el proyecto es `https://api.rawg.io/api`. La clave se 
 
 - **No aparecen resultados:** prueba otro término o usa **Limpiar filtros**.
 - **RAWG rechaza la clave:** revisa que sea una clave válida y que tengas acceso a la API. La selección local continúa disponible.
-- **Se alcanza el límite de solicitudes:** espera un momento antes de volver a intentarlo; RAWG puede limitar temporalmente las consultas.
 - **Las portadas no cargan:** algunas imágenes remotas o locales pueden no estar disponibles. La interfaz incluye una imagen de respaldo para las tarjetas.
 - **Los cambios no se reflejan:** recarga la página y comprueba que abriste la carpeta correcta mediante el servidor local.
 
